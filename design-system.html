@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Slow Draw — Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-primary: #4a2c1a;
+    --color-accent: #c8964f;
+    --color-bg: #faf9f5;
+    --color-text: #1a1a1a;
+    --color-text-muted: #666666;
+    --space-xs: 4px;  --space-sm: 8px;  --space-md: 16px;
+    --space-lg: 24px; --space-xl: 32px; --space-xxl: 48px; --space-xxxl: 64px;
+    --font-display: "Poppins", sans-serif;
+    --font-body: "Lora", serif;
+    --font-mono: "Courier New", Courier, monospace;
+    --radius: 0px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: var(--space-xxxl) var(--space-lg); }
+
+  /* Header */
+  .masthead {
+    background: var(--color-primary);
+    color: var(--color-bg);
+    padding: var(--space-xxxl) var(--space-lg);
+    text-align: center;
+  }
+  .masthead .overline { color: var(--color-accent); }
+  .masthead h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 48px;
+    margin: var(--space-sm) 0 var(--space-md);
+    line-height: 1.1;
+  }
+  .masthead p { color: #d8cfc4; max-width: 520px; margin: 0 auto; }
+
+  /* Typography helpers */
+  .overline {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent);
+    display: block;
+    margin-bottom: var(--space-sm);
+  }
+  h2.section {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 30px;
+    margin: 0 0 var(--space-lg);
+    line-height: 1.2;
+  }
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 20px;
+    margin: var(--space-xl) 0 var(--space-md);
+  }
+  section { border-top: 1px solid #e7e0d6; padding-top: var(--space-xxl); margin-top: var(--space-xxl); }
+  section:first-of-type { border-top: none; margin-top: 0; }
+  code, .mono { font-family: var(--font-mono); font-size: 14px; }
+  .muted { color: var(--color-text-muted); }
+  p { max-width: 66ch; }
+
+  /* Colour swatches */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--space-md); }
+  .swatch { border: 1px solid #e7e0d6; }
+  .swatch .chip { height: 90px; }
+  .swatch .meta { padding: var(--space-md); background: #fff; }
+  .swatch .name { font-family: var(--font-display); font-size: 14px; font-weight: 500; }
+  .swatch .hex { font-family: var(--font-mono); font-size: 13px; color: var(--color-text-muted); }
+  .swatch .role { font-size: 13px; color: var(--color-text-muted); margin-top: var(--space-xs); display: block; }
+
+  /* Type scale */
+  .type-row { border-bottom: 1px solid #e7e0d6; padding: var(--space-md) 0; display: flex; align-items: baseline; gap: var(--space-lg); flex-wrap: wrap; }
+  .type-row .label { font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted); width: 140px; flex-shrink: 0; }
+  .t-h1 { font-family: var(--font-display); font-weight: 600; font-size: 48px; line-height: 1.1; }
+  .t-h2 { font-family: var(--font-display); font-weight: 600; font-size: 30px; }
+  .t-h3 { font-family: var(--font-display); font-weight: 500; font-size: 20px; }
+  .t-body { font-family: var(--font-body); font-size: 16px; }
+  .t-meta { font-family: var(--font-body); font-size: 13px; color: var(--color-text-muted); }
+  .t-mono { font-family: var(--font-mono); font-size: 14px; }
+
+  /* Spacing */
+  .space-demo { display: flex; align-items: flex-end; gap: var(--space-lg); flex-wrap: wrap; }
+  .space-demo .item { text-align: center; }
+  .space-demo .bar { background: var(--color-accent); width: 28px; }
+  .space-demo .cap { font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted); margin-top: var(--space-sm); }
+
+  /* Buttons */
+  .tsd-btn {
+    font-family: var(--font-display);
+    font-size: 14px;
+    color: var(--color-accent);
+    background: transparent;
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius);
+    padding: var(--space-md) var(--space-xl);
+    text-decoration: none;
+    display: inline-block;
+    cursor: pointer;
+    transition: background 300ms ease, color 300ms ease;
+  }
+  .tsd-btn:hover { background: var(--color-accent); color: #1a1a1a; }
+  .tsd-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+  /* Product card */
+  .card {
+    background: #fff;
+    border: 1px solid #e7e0d6;
+    padding: var(--space-xl);
+    max-width: 340px;
+  }
+  .card .pname { font-family: var(--font-display); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-accent); font-size: 16px; }
+  .card .origin { font-family: var(--font-body); margin: var(--space-xs) 0 var(--space-md); }
+  .card dl { display: grid; grid-template-columns: auto 1fr; gap: var(--space-xs) var(--space-md); margin: 0 0 var(--space-md); font-size: 14px; }
+  .card dt { color: var(--color-text-muted); }
+  .card dd { margin: 0; text-align: right; }
+  .card .spec { font-family: var(--font-mono); }
+  .card .price { font-family: var(--font-display); font-size: 20px; font-weight: 500; margin: var(--space-md) 0; }
+  .card .verify { color: var(--color-accent); text-decoration: none; font-family: var(--font-display); font-size: 13px; display: inline-block; margin-bottom: var(--space-md); }
+
+  /* Trust badge / review */
+  .trust { border-left: 2px solid var(--color-accent); padding: var(--space-sm) var(--space-md); font-family: var(--font-display); font-size: 14px; margin-bottom: var(--space-sm); }
+  .trust .val { font-family: var(--font-mono); color: var(--color-text-muted); }
+  .review { border-top: 1px solid #e7e0d6; padding-top: var(--space-md); max-width: 520px; }
+  .review q { font-style: italic; display: block; margin-bottom: var(--space-sm); }
+  .review .attr { font-family: var(--font-display); font-size: 13px; color: var(--color-text-muted); }
+
+  /* Divider */
+  .rule-gold { height: 1px; background: var(--color-accent); width: 56px; }
+
+  /* Form */
+  .field { max-width: 360px; margin-bottom: var(--space-lg); }
+  .field label { font-family: var(--font-display); font-size: 14px; display: block; margin-bottom: var(--space-xs); }
+  .field input {
+    width: 100%; font-family: var(--font-body); font-size: 16px;
+    padding: var(--space-sm) 0; background: transparent;
+    border: none; border-bottom: 1px solid var(--color-text-muted);
+    border-radius: 0;
+  }
+  .field input:focus { outline: none; border-bottom: 2px solid var(--color-accent); }
+  .field .err { color: #a23b2c; font-size: 13px; margin-top: var(--space-xs); }
+
+  /* Compliance strip */
+  .compliance { background: var(--color-primary); color: var(--color-bg); padding: var(--space-md) var(--space-lg); display: flex; gap: var(--space-xl); flex-wrap: wrap; font-family: var(--font-display); font-size: 13px; }
+  .compliance .mono { color: var(--color-accent); }
+
+  .note { background: #fff; border: 1px solid #e7e0d6; border-left: 2px solid var(--color-accent); padding: var(--space-md) var(--space-lg); font-size: 14px; }
+  footer { text-align: center; color: var(--color-text-muted); font-size: 13px; padding: var(--space-xxl) var(--space-lg); border-top: 1px solid #e7e0d6; }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <span class="overline">Design system · v1.0</span>
+  <h1>The Slow Draw</h1>
+  <p>The operational layer beneath the Brand Bible. Restraint over decoration. One gold note per screen. Nothing decorative.</p>
+</header>
+
+<div class="wrap">
+
+  <!-- Colour -->
+  <section>
+    <span class="overline">Foundations</span>
+    <h2 class="section">Colour</h2>
+    <p>Warm cream ground, cigar-tobacco brown for dark surfaces, and a single expressive gold. Gold carries meaning only: verification, product names, overlines, trust badges, accent rules. Never decorative.</p>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:#4a2c1a"></div><div class="meta"><span class="name">Cigar Tobacco Brown</span><br><span class="hex">#4a2c1a</span><span class="role">Primary brand colour</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#c8964f"></div><div class="meta"><span class="name">Warm Gold</span><br><span class="hex">#c8964f</span><span class="role">The only accent</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#faf9f5; border-bottom:1px solid #e7e0d6"></div><div class="meta"><span class="name">Warm Cream</span><br><span class="hex">#faf9f5</span><span class="role">Background, never white</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#1a1a1a"></div><div class="meta"><span class="name">Near-black</span><br><span class="hex">#1a1a1a</span><span class="role">Body text</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#666666"></div><div class="meta"><span class="name">Muted</span><br><span class="hex">#666666</span><span class="role">Secondary / metadata</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#E59E34"></div><div class="meta"><span class="name">Tobacco Amber</span><br><span class="hex">#E59E34</span><span class="role">Print only · tissue metallic · Pantone 7509 C</span></div></div>
+    </div>
+  </section>
+
+  <!-- Type -->
+  <section>
+    <span class="overline">Foundations</span>
+    <h2 class="section">Typography</h2>
+    <p>Poppins for display and interface. Lora for all reading copy. Courier for identifiers. Sentence case headings. ALL CAPS reserved for product names and legal disclaimers.</p>
+    <div class="type-row"><span class="label">H1 · Poppins 48</span><span class="t-h1">Your unhurried hour</span></div>
+    <div class="type-row"><span class="label">H2 · Poppins 30</span><span class="t-h2">Grown in the Jalapa valley</span></div>
+    <div class="type-row"><span class="label">H3 · Poppins 20</span><span class="t-h3">Climate and preservation</span></div>
+    <div class="type-row"><span class="label">Body · Lora 16</span><span class="t-body">The draw is the airflow when you inhale. Too tight means too much resistance.</span></div>
+    <div class="type-row"><span class="label">Meta · Lora 13</span><span class="t-meta">Rohan M., Bengaluru</span></div>
+    <div class="type-row"><span class="label">Identifier · Courier</span><span class="t-mono">TSD-2026-001234 · 65-70% RH · 18-21&deg;C</span></div>
+  </section>
+
+  <!-- Spacing + radius -->
+  <section>
+    <span class="overline">Foundations</span>
+    <h2 class="section">Spacing, radius &amp; focus</h2>
+    <p>Base unit 8px. Whitespace is the first luxury signal. Corners are 0px everywhere: sharp angles signal precision. Focus is a 2px gold outline, and form fields take a gold bottom-border.</p>
+    <div class="space-demo">
+      <div class="item"><div class="bar" style="height:4px"></div><div class="cap">xs 4</div></div>
+      <div class="item"><div class="bar" style="height:8px"></div><div class="cap">sm 8</div></div>
+      <div class="item"><div class="bar" style="height:16px"></div><div class="cap">md 16</div></div>
+      <div class="item"><div class="bar" style="height:24px"></div><div class="cap">lg 24</div></div>
+      <div class="item"><div class="bar" style="height:32px"></div><div class="cap">xl 32</div></div>
+      <div class="item"><div class="bar" style="height:48px"></div><div class="cap">xxl 48</div></div>
+      <div class="item"><div class="bar" style="height:64px"></div><div class="cap">xxxl 64</div></div>
+    </div>
+  </section>
+
+  <!-- Buttons -->
+  <section>
+    <span class="overline">Components</span>
+    <h2 class="section">Button</h2>
+    <p>One calm, directional action. Transparent to gold on hover. Arrow, not urgency. Hover and tab to it to see the states.</p>
+    <p><a class="tsd-btn" href="#">Verify cigars &rarr;</a> &nbsp; <a class="tsd-btn" href="#">Read the origin &rarr;</a></p>
+  </section>
+
+  <!-- Product card + overline + divider -->
+  <section>
+    <span class="overline">Components</span>
+    <h2 class="section">Product card</h2>
+    <p>Provenance before price. Smoke time is protected above every other field. No star ratings, no urgency, no discount flags.</p>
+    <div class="card">
+      <span class="overline">Tier 2 · Nicaraguan</span>
+      <div class="pname">La Aurora Corona</div>
+      <div class="origin">Jalapa, Nicaragua</div>
+      <dl>
+        <dt>Smoke time</dt><dd>45–60 min</dd>
+        <dt>Intensity</dt><dd>3 / 5</dd>
+        <dt>Size</dt><dd>46 × 5.5"</dd>
+        <dt>Climate</dt><dd class="spec">65-70% RH</dd>
+      </dl>
+      <div class="price">&#8377;2,400</div>
+      <a class="verify" href="#">Verify on Habanos &rarr;</a><br>
+      <a class="tsd-btn" href="#">Add to order &rarr;</a>
+    </div>
+  </section>
+
+  <!-- Trust + review -->
+  <section>
+    <span class="overline">Components</span>
+    <h2 class="section">Trust badge &amp; named review</h2>
+    <p>Every badge states something checkable. Every review carries a name and a city. No anonymous quotes, no aggregate scores.</p>
+    <div class="trust">Duty paid imports only</div>
+    <div class="trust">GST registered <span class="val">· 18AABCS1429B1Z</span></div>
+    <div class="trust">Climate maintained <span class="val">· 65-70% RH · 18-21&deg;C</span></div>
+    <div style="margin-top:var(--space-xl)" class="review">
+      <q>Arrived cedar-scented and properly seated. The storage tip card was a nice touch. This is how it should be done.</q>
+      <span class="attr">Rohan M., Bengaluru</span>
+    </div>
+  </section>
+
+  <!-- Divider -->
+  <section>
+    <span class="overline">Components</span>
+    <h2 class="section">Accent rule</h2>
+    <p>A short gold hairline for quiet separation. Counts as the screen's single gold note when nothing else uses gold.</p>
+    <div class="rule-gold"></div>
+  </section>
+
+  <!-- Form -->
+  <section>
+    <span class="overline">Components</span>
+    <h2 class="section">Form fields &amp; age gate</h2>
+    <p>Calm, low-friction input. Label above, gold bottom-border on focus, plain-language errors. The age gate is a form: one action, before any product is shown.</p>
+    <div class="field">
+      <label for="email">Email address</label>
+      <input id="email" type="email" placeholder="you@example.com">
+    </div>
+    <div class="field">
+      <label for="age">Date of birth</label>
+      <input id="age" type="text" placeholder="DD / MM / YYYY">
+      <div class="err">Enter a valid date. You must be 18 or older.</div>
+    </div>
+  </section>
+
+  <!-- Compliance -->
+  <section>
+    <span class="overline">Components</span>
+    <h2 class="section">Compliance strip</h2>
+    <p>Legal facts given visible, dignified space near the top of the page. Proof, not fine print.</p>
+    <div class="compliance">
+      <span>AGE 18+ ONLY</span>
+      <span>Duty paid imports</span>
+      <span>GST <span class="mono">18AABCS1429B1Z</span></span>
+      <span>Batch <span class="mono">TSD-B-0412</span></span>
+    </div>
+  </section>
+
+  <div class="note" style="margin-top:var(--space-xxl)">
+    <strong>Print note.</strong> The gold on screen is <span class="mono">#c8964f</span>. The wrapping-tissue metallic is Tobacco Amber <span class="mono">#E59E34</span> (Pantone 7509 C), a deliberate difference. Use the Pantone spot reference for print, never a CMYK conversion of metallic gold. See packaging.md.
+  </div>
+
+</div>
+
+<footer>
+  The Slow Draw · Design system v1.0 · Derives from the Brand Bible, which governs.<br>
+  COTPA-safe: no cigar product imagery. Spirits and Malts Pvt Ltd, Guwahati.
+</footer>
+
+</body>
+</html>
